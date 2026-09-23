@@ -4,6 +4,8 @@
 void l_push_back(List *p, int x)
 {
 	/* Энд оруулах үйлдлийг хийнэ үү */
+      p->l_arr[p->l_len] = x; 
+      p->l_len++;   
 }
 
 /* p-ийн зааж буй List-д x утгыг эхэнд хийнэ
@@ -12,6 +14,12 @@ void l_push_back(List *p, int x)
 void l_push_front(List *p, int x)
 {
 	/* Энд оруулах үйлдлийг хийнэ үү */
+  int i;
+  for(i = p->l_len;i > 0;i-- ){
+    p->l_arr[i] = p->l_arr[i-1];
+  }
+  p-> l_arr[0] = x;
+  l_len++;
 }
 
 /*
@@ -22,6 +30,17 @@ void l_push_front(List *p, int x)
 void l_insert(List *p, int x, int pos)
 {
 	/* Энд оруулах үйлдлийг хийнэ үү */
+  int i;
+  if(l_len < pos){
+    p->l_arr[p->l_len] = x; 
+    p->l_len++;
+  }
+  for(i = l_len;i >= pos;i--){
+      p->l_arr[i] = p->l_arr[i-1];
+  }
+  p-> l_arr[pos] = x;
+  p-> l_len++;
+
 }
 
 
@@ -31,6 +50,7 @@ void l_insert(List *p, int x, int pos)
 void l_pop_front(List *p)
 {
 	/* Энд гаргах үйлдлийг хийнэ үү */
+  
 }
 
 /* p-ийн зааж буй List-н төгсгөлөөс гаргана */
