@@ -64,9 +64,9 @@ void l_pop_front(List *p)
 void l_pop_back(List *p)
 {
 	/* Энд гаргах үйлдлийг хийнэ үү */
+  if (p->l_len > 0)
+      p->l_len--;
 }
-
-
 /* p-ийн зааж буй List-н pos байрлалаас гаргана.
    pos болон түүнээс хойшхи элементүүд нэг байрлал урагшилна.
    pos байрлалаас гарах боломжгүй бол юу ч хийхгүй.
@@ -74,6 +74,13 @@ void l_pop_back(List *p)
 void l_erase(List *p, int pos)
 {
 	/* Энд гаргах үйлдлийг хийнэ үү */
+  int i;
+  if (p->l_len <= pos)
+      return;
+  for(i = pos;i < p->l_len;i++){
+     p->l_arr[i] =p->l_arr[i + 1];
+  }
+  p->l_len--;
 }
 
 /* p-ийн зааж буй List-н утгуудыг хэвлэнэ */
