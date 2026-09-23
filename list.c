@@ -31,9 +31,10 @@ void l_insert(List *p, int x, int pos)
 {
 	/* Энд оруулах үйлдлийг хийнэ үү */
   int i;
-  if(p->l_len < pos){
+  if(p->l_len <= pos){
     p->l_arr[p->l_len] = x; 
     p->l_len++;
+    return;
   }
   for(i = p->l_len;i >= pos;i--){
       p->l_arr[i] = p->l_arr[i-1];
@@ -53,7 +54,7 @@ void l_pop_front(List *p)
   int i;
   if(p->l_len == 0)
     return;
-  for(i = 0; i > p->l_len;i++){
+  for(i = 0; i < p->l_len;i++){
     p->l_arr[i] =p->l_arr[i + 1];
   }
   p->l_len--;
@@ -77,7 +78,7 @@ void l_erase(List *p, int pos)
   int i;
   if (p->l_len <= pos)
       return;
-  for(i = pos;i < p->l_len;i++){
+  for(i = pos;i < p->l_len - 1;i++){
      p->l_arr[i] =p->l_arr[i + 1];
   }
   p->l_len--;
@@ -98,6 +99,11 @@ void l_print(List *p)
  */
 int l_search(List *p, int x)
 {
-	
+	int i;
+  for(i = 0;i < p->l_len;i++){
+    if(x == l_arr[i]){
+      return i;
+    }
+  }
+  return -1;
 }
-//tt
