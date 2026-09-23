@@ -19,7 +19,7 @@ void l_push_front(List *p, int x)
     p->l_arr[i] = p->l_arr[i-1];
   }
   p-> l_arr[0] = x;
-  l_len++;
+  p-> l_len++;
 }
 
 /*
@@ -31,11 +31,11 @@ void l_insert(List *p, int x, int pos)
 {
 	/* Энд оруулах үйлдлийг хийнэ үү */
   int i;
-  if(l_len < pos){
+  if(p->l_len < pos){
     p->l_arr[p->l_len] = x; 
     p->l_len++;
   }
-  for(i = l_len;i >= pos;i--){
+  for(i = p->l_len;i >= pos;i--){
       p->l_arr[i] = p->l_arr[i-1];
   }
   p-> l_arr[pos] = x;
@@ -50,7 +50,14 @@ void l_insert(List *p, int x, int pos)
 void l_pop_front(List *p)
 {
 	/* Энд гаргах үйлдлийг хийнэ үү */
-  
+  int i;
+  if(p->l_len == 0)
+    return;
+  for(i = 0; i > p->l_len;i++){
+    p->l_arr[i] =p->l_arr[i + 1];
+  }
+  p->l_len--;
+
 }
 
 /* p-ийн зааж буй List-н төгсгөлөөс гаргана */
@@ -58,6 +65,7 @@ void l_pop_back(List *p)
 {
 	/* Энд гаргах үйлдлийг хийнэ үү */
 }
+
 
 /* p-ийн зааж буй List-н pos байрлалаас гаргана.
    pos болон түүнээс хойшхи элементүүд нэг байрлал урагшилна.
@@ -85,3 +93,4 @@ int l_search(List *p, int x)
 {
 	
 }
+//tt
