@@ -4,8 +4,8 @@
  */
 void s_push(Stack *p, int x)
 {
-        p->s_arr[0] = x; // p->stack.a[0] = x;
-        p->s_len++;    // p->stack.len = 1;
+        p->s_arr[p->s_len] = x; 
+        p->s_len++;    
 }
 /*
   p-ийн зааж буй Stack-аас гарах функц

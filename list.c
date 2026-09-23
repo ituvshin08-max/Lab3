@@ -101,7 +101,7 @@ int l_search(List *p, int x)
 {
 	int i;
   for(i = 0;i < p->l_len;i++){
-    if(x == l_arr[i]){
+    if(x == p->l_arr[i]){
       return i;
     }
   }
