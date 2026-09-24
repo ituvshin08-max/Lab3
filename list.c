@@ -31,6 +31,8 @@ void l_insert(List *p, int x, int pos)
 {
 	/* Энд оруулах үйлдлийг хийнэ үү */
   int i;
+  if (pos < 0)
+        pos = 0;
   if(p->l_len <= pos){
     p->l_arr[p->l_len] = x; 
     p->l_len++;
@@ -54,7 +56,7 @@ void l_pop_front(List *p)
   int i;
   if(p->l_len == 0)
     return;
-  for(i = 0; i < p->l_len;i++){
+  for(i = 0; i < p->l_len - 1;i++){
     p->l_arr[i] =p->l_arr[i + 1];
   }
   p->l_len--;
