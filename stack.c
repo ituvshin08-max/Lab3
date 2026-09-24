@@ -1,27 +1,32 @@
 #include "DS.h"
-/*
-  p-ийн зааж буй Stack-т x утгыг оруулна
- */
-void s_push(Stack *p, int x)
+
+/* p-ийн зааж буй Queue-д x утгыг хийнэ */
+void q_push(Queue *p, int x)
 {
-        p->s_arr[p->s_len] = x; 
-        p->s_len++;    
-}
-/*
-  p-ийн зааж буй Stack-аас гарах функц
- */
-void s_pop(Stack *p)
-{
-       if (p->s_len == 0)
-        return;
-    p->s_len--;   
+        /* Энд оруулах үйлдлийг хийнэ үү */
+       p->q_arr[p->q_len] = x;
+       p->q_len++;
 }
 
-void s_print(Stack *p)
+/* p-ийн зааж буй Queue-с гаргана */
+void q_pop(Queue *p)
+{
+        /* Энд гаргах үйлдлийг хийнэ үү */
+        int i;
+        if (p->q_len == 0)
+                return;
+        for(i = p->q_len - 1;i >= 0;i--){
+                p->q_arr[i] = p->q_arr[i + 1]; 
+        }
+         p->q_len--;
+}
+
+/* p-ийн зааж буй Queue-н утгуудыг хэвлэнэ */
+void q_print(Queue *p)
 {
         int i;
-        for (i = 0; i < p->s_len; i++) {
-                printf("%d ", p->s_arr[i]);
+        for (i = 0; i < p->q_len; i++) {
+                printf("%d ", p->q_arr[i]);
         }
         printf("\n");
 }
