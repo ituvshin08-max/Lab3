@@ -1,5 +1,4 @@
 #include "DS.h"
-
 /* p-ийн зааж буй Queue-д x утгыг хийнэ */
 void q_push(Queue *p, int x)
 {
@@ -15,10 +14,12 @@ void q_pop(Queue *p)
         int i;
         if (p->q_len == 0)
                 return;
-        for(i = p->q_len - 1;i >= 0;i--){
+                
+        // Эхний элементийг гаргахын тулд элементүүдийг зүүн тийш шилжүүлнэ
+        for(i = 0; i < p->q_len - 1; i++){
                 p->q_arr[i] = p->q_arr[i + 1]; 
         }
-         p->q_len--;
+        p->q_len--;
 }
 
 /* p-ийн зааж буй Queue-н утгуудыг хэвлэнэ */

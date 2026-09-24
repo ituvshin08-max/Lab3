@@ -38,7 +38,7 @@ void l_insert(List *p, int x, int pos)
     p->l_len++;
     return;
   }
-  for(i = p->l_len;i >= pos;i--){
+  for(i = p->l_len;i > pos;i--){
       p->l_arr[i] = p->l_arr[i-1];
   }
   p-> l_arr[pos] = x;
@@ -78,6 +78,8 @@ void l_erase(List *p, int pos)
 {
 	/* Энд гаргах үйлдлийг хийнэ үү */
   int i;
+  if (pos < 0)
+        return;
   if (p->l_len <= pos)
       return;
   for(i = pos;i < p->l_len - 1;i++){
