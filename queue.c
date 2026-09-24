@@ -15,7 +15,7 @@ void q_pop(Queue *p)
         int i;
         if (p->q_len == 0)
                 return;
-        for(i = p->q_len;i >= 0;i--){
+        for(i = p->q_len - 1;i >= 0;i--){
                 p->q_arr[i] = p->q_arr[i + 1]; 
         }
          p->q_len--;
